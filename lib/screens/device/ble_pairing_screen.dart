@@ -55,9 +55,18 @@ class _BlePairingScreenState extends State<BlePairingScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Pair Device')),
-      body: Padding(
-        padding: const EdgeInsets.all(24),
-        child: _buildStep(),
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, constraints) => SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                minHeight: constraints.maxHeight - 48,
+              ),
+              child: _buildStep(),
+            ),
+          ),
+        ),
       ),
     );
   }
