@@ -56,7 +56,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const AppLogo(width: 160),
+                  const AppLogo(width: 110),
                   const SizedBox(height: 28),
                   AppTextField(label: 'Name', controller: _nameController),
                   const SizedBox(height: 12),
