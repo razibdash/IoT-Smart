@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../../core/routes/app_routes.dart';
 import '../../services/device_service.dart';
+import '../../widgets/ad_banner_placeholder.dart';
 import '../../widgets/section_title.dart';
 
 class DeviceDetailsScreen extends StatelessWidget {
@@ -45,11 +46,15 @@ class DeviceDetailsScreen extends StatelessWidget {
                   ),
                   Text(device.isOnline ? 'Online' : 'Offline'),
                   const SizedBox(height: 16),
+                  const AdBannerPlaceholder(
+                    margin: EdgeInsets.only(bottom: 12),
+                  ),
                   Switch(
                     value: device.isOn,
                     onChanged: (_) =>
                         context.read<DeviceService>().togglePower(device.id),
                   ),
+                  const AdBannerPlaceholder(margin: EdgeInsets.only(top: 12)),
                   if (device.autoOffAt != null)
                     Padding(
                       padding: const EdgeInsets.only(top: 8),

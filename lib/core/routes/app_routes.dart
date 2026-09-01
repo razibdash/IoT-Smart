@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../screens/ads/interstitial_ad_screen.dart';
 import '../../screens/auth/login_screen.dart';
 import '../../screens/auth/register_screen.dart';
 import '../../screens/device/add_device_screen.dart';
@@ -17,6 +18,7 @@ class AppRoutes {
   AppRoutes._();
 
   static const splash = '/';
+  static const interstitialAd = '/ad-interstitial';
   static const login = '/login';
   static const register = '/register';
   static const home = '/home';
@@ -33,6 +35,11 @@ class AppRoutes {
     switch (settings.name) {
       case splash:
         return MaterialPageRoute(builder: (_) => const SplashScreen());
+      case interstitialAd:
+        return MaterialPageRoute(
+          builder: (_) =>
+              InterstitialAdScreen(nextRoute: settings.arguments as String),
+        );
       case login:
         return MaterialPageRoute(builder: (_) => const LoginScreen());
       case register:

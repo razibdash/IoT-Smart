@@ -4,7 +4,12 @@ import 'package:provider/provider.dart';
 import '../services/ads_service.dart';
 
 class AdBannerPlaceholder extends StatelessWidget {
-  const AdBannerPlaceholder({super.key});
+  final EdgeInsetsGeometry margin;
+
+  const AdBannerPlaceholder({
+    super.key,
+    this.margin = const EdgeInsets.fromLTRB(16, 0, 16, 12),
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -12,7 +17,7 @@ class AdBannerPlaceholder extends StatelessWidget {
     if (!showAds) return const SizedBox.shrink();
 
     return Container(
-      margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+      margin: margin,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       decoration: BoxDecoration(
         color: Colors.white,

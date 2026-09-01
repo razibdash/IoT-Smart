@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../core/routes/app_routes.dart';
+import '../../services/ads_service.dart';
 import '../../services/auth_service.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -21,9 +22,16 @@ class _SplashScreenState extends State<SplashScreen> {
   void _navigateNext() {
     if (!mounted) return;
     final isLoggedIn = context.read<AuthService>().isLoggedIn;
-    Navigator.of(
-      context,
-    ).pushReplacementNamed(isLoggedIn ? AppRoutes.home : AppRoutes.login);
+    final destination = isLoggedIn ? AppRoutes.home : AppRoutes.login;
+
+    if (context.read<AdsService>().showAds) {
+      Navigator.of(context).pushReplacementNamed(
+        AppRoutes.interstitialAd,
+        arguments: destination,
+      );
+    } else {
+      Navigator.of(context).pushReplacementNamed(destination);
+    }
   }
 
   @override
