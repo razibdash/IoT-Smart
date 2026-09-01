@@ -3,15 +3,27 @@ import 'package:flutter/material.dart';
 class AppTheme {
   AppTheme._();
 
+  // Extracted from assets/images/logo.jpg
+  static const primaryNavy = Color(0xFF083870);
+  static const secondarySkyBlue = Color(0xFF42ADEE);
+
   static const backgroundGradient = LinearGradient(
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
-    colors: [Color(0xFFFFFFFF), Color(0xFFE4F3E6), Color(0xFFD9EEE0)],
+    colors: [Color(0xFFFFFFFF), Color(0xFFE7F3FC), Color(0xFFDCEEFB)],
     stops: [0.0, 0.6, 1.0],
   );
 
   static ThemeData light() {
-    final colorScheme = ColorScheme.fromSeed(seedColor: const Color(0xFF2E7D32));
+    final colorScheme = ColorScheme.fromSeed(
+      seedColor: primaryNavy,
+      brightness: Brightness.light,
+    ).copyWith(
+      primary: primaryNavy,
+      onPrimary: Colors.white,
+      secondary: secondarySkyBlue,
+      onSecondary: Colors.white,
+    );
 
     return ThemeData(
       useMaterial3: true,
